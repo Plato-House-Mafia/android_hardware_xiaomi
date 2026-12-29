@@ -52,13 +52,5 @@ cc_library_headers {
     export_header_lib_headers: ["libhardware_headers"],
 }
 
-cc_library_static {
-    name: "libudfps_extension.xiaomi",
-    srcs: ["UdfpsExtension.cpp"],
-    include_dirs: [
-        "frameworks/native/services/surfaceflinger/CompositionEngine/include",
-    ],
-    header_libs: [
-        "generated_kernel_headers",
-    ],
-}
+// Plato uses libudfpshandler. The Lineage SurfaceFlinger extension needs
+// Qualcomm SDE headers and is not part of this MediaTek product.

@@ -6,6 +6,10 @@
 
 phony {
     name: "XiaomiEuicc",
+    enabled: select(soong_config_variable("plato", "without_lineage_euicc"), {
+        true: false,
+        default: true,
+    }),
     required: [
         "EuiccPolicy",
         "EuiccPolicyXiaomi",
@@ -14,5 +18,9 @@ phony {
 
 runtime_resource_overlay {
     name: "EuiccPolicyXiaomi",
+    enabled: select(soong_config_variable("plato", "without_lineage_euicc"), {
+        true: false,
+        default: true,
+    }),
     product_specific: true,
 }
